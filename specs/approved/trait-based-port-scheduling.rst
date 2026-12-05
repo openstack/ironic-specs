@@ -74,7 +74,7 @@ but the overall hope is to facilitate a flavor based model to enable
 this mapping so a user leveraging Nova can request a baremetal node
 and Ironic does the needful. Additionally, direct hinting of a port for
 interface attachments will not be supported when using these modes. See the
-:ref:`Alternatives` section for more information.
+`Alternatives`_ section for more information.
 
 
 Milestone One: Single Port Mappings
@@ -126,8 +126,6 @@ portgrouping functionality.
 Other fields may be identified during implementation, but the intent is for
 filtering to provide the port object as part of the filter logic.
 
-
-.. _Overall flow of request handling:
 
 Overall flow of request handling
 --------------------------------
@@ -203,9 +201,9 @@ YAML Structure/Grammar
 ``CUSTOM_``, be less than 255 characters, and only contain alphanumeric
 characters or underscores.
 
-``action_name`` is a valid action as listed in :ref:`Actions`
+``action_name`` is a valid action as listed in `Actions`_
 
-``filter_expression`` is an expression as defined in :ref:`Filters`
+``filter_expression`` is an expression as defined in `Filters`_
 
 ``min_count``, and ``max_count`` are optional fields:
   - ``min_count``, if set, defines the minimum number of ports that must
@@ -223,8 +221,6 @@ being evaluated first, then ``CUSTOM_NETWORK_Y`` action/filter pairs would be
 applied.) Action/filter/count sets are evaluated in the order listed under
 the trait name.
 
-.. _Actions:
-
 Actions
 ~~~~~~~
 At milestone one, we expect to have the following two actions implemented:
@@ -239,8 +235,6 @@ At milestone two, we expect to have an additional action implemented:
     and attach them)
 
 Ironic may add more actions in the future.
-
-.. _Filters:
 
 Filters
 ~~~~~~~
@@ -365,8 +359,6 @@ This change also opens the door for performing other pre-provisioning actions
 to a node, although this spec limits itself to network mappings and
 configuration.
 
-.. _Alternatives:
-
 Alternatives
 ------------
 
@@ -409,8 +401,6 @@ That being said this functionality, while sort of related in terms of solving
 mapping of a "virtual interface" to a "physical port" is useful, it requires
 advance configuration as well which is largely unsuitable for operations close
 to deploy.
-
-.. _Data model impact:
 
 Data model impact
 -----------------
@@ -456,7 +446,7 @@ None
 
 REST API impact
 ---------------
-The fields listed in :ref:`Data Model Impact` will be exposed in the port and
+The fields listed in `Data model impact`_ will be exposed in the port and
 portgroup APIs using standard Ironic conventions for those objects.
 
 Accordingly, the REST API microversion will also need to be incremented.
@@ -493,7 +483,7 @@ None
 Nova driver impact
 ------------------
 
-In :ref:`Overall flow of request handling`, we dictate an order of operations
+In `Overall flow of request handling`_, we dictate an order of operations
 which are required in order for this new functionality to work. It's
 currently our belief that the code in the virt driver, as written today, may
 facilitate that.
@@ -560,7 +550,7 @@ Work Items
 Pre-Work
 ~~~~~~~~
 0) Before beginning, document how to setup a test environment in devstack for
-   testing advanced networking. See :ref:`Testing`.
+   testing advanced networking. See `Testing`_.
 
 
 Milestone One
@@ -592,8 +582,6 @@ Dependencies
 ============
 
 None
-
-.. _Testing:
 
 Testing
 =======

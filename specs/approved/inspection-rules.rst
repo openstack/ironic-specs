@@ -11,10 +11,10 @@ Migrate inspection rules from Inspector
 https://storyboard.openstack.org/#!/story/2010275
 
 This specification finishes the work started in
-:doc:`/approved/merge-inspector` by migrating the inspection rules API.
+:doc:`/specs/approved/merge-inspector` by migrating the inspection rules API.
 
-Please see the :ref:`inspector-glossary` for the concepts required to
-understand this specification.
+Please see the Glossary in :doc:`/specs/approved/merge-inspector` for the
+concepts required to understand this specification.
 
 Problem description
 ===================
@@ -562,7 +562,7 @@ See the RFE.
 Dependencies
 ============
 
-* :doc:`/approved/merge-inspector`
+* :doc:`/specs/approved/merge-inspector`
 
 Testing
 =======

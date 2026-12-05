@@ -11,7 +11,7 @@ Multi-Component Batched Firmware Updates
 https://bugs.launchpad.net/ironic/+bug/2153965
 
 Reduce downtime related to applying firmware updates by improving
-``RedfishFirmware`` ("firmware updates 2.0"): batch non-BMC components
+``RedfishFirmware`` ("firmware updates 2.0" [4]_): batch non-BMC components
 into one host reboot, process BMC updates in a separate phase before
 other components, and extend component support where Redfish
 ``SimpleUpdate`` allows.  This also simplifies the per-component
