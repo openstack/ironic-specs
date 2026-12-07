@@ -1,0 +1,30 @@
+[build-system]
+requires = ["pbr>=6.1.1"]
+build-backend = "pbr.build"
+
+[project]
+name = "baremetal-specs"
+description = "OpenStack Baremetal Provisioning Program Development Specifications"
+authors = [
+    {name = "OpenStack", email = "openstack-discuss@lists.openstack.org"},
+]
+readme = {file = "README.rst", content-type = "text/x-rst"}
+license = "Apache-2.0"
+dynamic = ["version", "dependencies"]
+classifiers = [
+    "Environment :: OpenStack",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.urls]
+Homepage = "https://specs.openstack.org/openstack/ironic-specs/"
+Repository = "https://opendev.org/openstack/ironic-specs"
+
+[tool.setuptools]
+packages = [
+    "specs",
+    "priorities",
+]
+
+[tool.codespell]
+ignore-words-list = "ninjs,consol"
