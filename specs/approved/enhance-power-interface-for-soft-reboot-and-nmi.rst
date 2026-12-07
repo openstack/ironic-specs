@@ -107,7 +107,8 @@ IPMIManagement concrete class.
    * Note: WakeOnLanPower driver supports only states.POWER_ON.
 
 3. add a default parameter ``timeout`` into the "set_power_state"
-   method in to the base PowerInterface class in ironic/drivers/base.py::
+   method in to the base PowerInterface class in ironic/drivers/base.py
+   [#to]_::
 
     @abc.abstractmethod
     def set_power_state(self, task, power_state, timeout=None):
@@ -117,11 +118,11 @@ IPMIManagement concrete class.
         :param power_state: Any power state from :mod:`ironic.common.states`.
         :param timeout: timeout positive integer (> 0) for any power state.
            ``None`` indicates to use default timeout which depends on
-           ``power_state``[*]_ and driver.
+           ``power_state`` and driver.
         :raises: MissingParameterValue if a required parameter is missing.
         """
 
-   .. [*] The default timeout for ``SOFT_REBOOT`` and ``SOFT_POWER_OFF``
+   .. [#to] The default timeout for ``SOFT_REBOOT`` and ``SOFT_POWER_OFF``
           can be configured in the Ironic configuration file,
           typically /etc/ironic/ironic.conf, as follows::
 
@@ -150,18 +151,18 @@ IPMIManagement concrete class.
    ``power_state`` is a value of node property.
    ``target_power_state`` is a value of node property.
 
-   +-----------------+--------------+--------------------+--------------+
-   |new_state        | power_state  | target_power_state | power_state  |
-   |                 | (start state)| (assigned value)   | (end state)  |
-   +-----------------+--------------+--------------------+--------------+
-   |SOFT_REBOOT      | POWER_ON     | SOFT_POWER_OFF     | POWER_OFF[*]_|
-   |                 | POWER_OFF[*]_| POWER_ON           | POWER_ON     |
-   |SOFT_REBOOT      | POWER_OFF    | POWER_ON           | POWER_ON     |
-   |SOFT_POWER_OFF   | POWER_ON     | SOFT_POWER_OFF     | POWER_OFF    |
-   |SOFT_POWER_OFF   | POWER_OFF    | NONE               | POWER_OFF    |
-   +-----------------+--------------+--------------------+--------------+
+   +---------------+------------------+--------------------+------------------+
+   |new_state      | power_state      | target_power_state | power_state      |
+   |               | (start state)    | (assigned value)   | (end state)      |
+   +---------------+------------------+--------------------+------------------+
+   |SOFT_REBOOT    | POWER_ON         | SOFT_POWER_OFF     | POWER_OFF [#ic]_ |
+   |               | POWER_OFF [#ic]_ | POWER_ON           | POWER_ON         |
+   |SOFT_REBOOT    | POWER_OFF        | POWER_ON           | POWER_ON         |
+   |SOFT_POWER_OFF | POWER_ON         | SOFT_POWER_OFF     | POWER_OFF        |
+   |SOFT_POWER_OFF | POWER_OFF        | NONE               | POWER_OFF        |
+   +---------------+------------------+--------------------+------------------+
 
-   .. [*] intermediate state of ``power cycle``.
+   .. [#ic] intermediate state of ``power cycle``.
           SOFT_REBOOT is implemented as power cycle such as REBOOT.
 
     In case that timeout or error occurred when the new_state is set
@@ -172,11 +173,11 @@ IPMIManagement concrete class.
    |new_state        | power_state  | target_power_state | power_state  |
    |                 | (start state)| (assigned value)   | (end state)  |
    +-----------------+--------------+--------------------+--------------+
-   |SOFT_REBOOT      | POWER_ON     | SOFT_POWER_OFF     | ERROR[*]_    |
-   |SOFT_POWER_OFF   | POWER_ON     | SOFT_POWER_OFF     | ERROR[*]_    |
+   |SOFT_REBOOT      | POWER_ON     | SOFT_POWER_OFF     | ERROR [#er]_ |
+   |SOFT_POWER_OFF   | POWER_ON     | SOFT_POWER_OFF     | ERROR [#er]_ |
    +-----------------+--------------+--------------------+--------------+
 
-   .. [*] ERROR state will be overwritten by periodic sync power
+   .. [#er] ERROR state will be overwritten by periodic sync power
           status task.
 
 

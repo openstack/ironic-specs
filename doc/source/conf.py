@@ -66,6 +66,7 @@ copyright = '%s, OpenStack Ironic Team' % datetime.date.today().year
 exclude_patterns = [
     '_build',
     '**/template.rst',
+    'priorities/TEMPLATE-workitems.rst',
 ]
 
 # The reST default role (used for this markup: `text`) to use for all documents.
